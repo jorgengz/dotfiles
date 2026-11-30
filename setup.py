@@ -38,17 +38,17 @@ for f in files:
         backup_path = "{}/old-{}-{}".format(BACKUP, f, timestr)
 
         shutil.copy(utility_path, backup_path)
-        print "Backed up '{}' to '{}'".format(utility_path, backup_path)
+        print("Backed up '{}' to '{}'".format(utility_path, backup_path))
 
         os.remove(utility_path)
-        print "Removed existing file '{}'".format(utility_path)
+        print("Removed existing file '{}'".format(utility_path))
 
     elif os.path.islink(utility_path):
         os.remove(utility_path)
-        print "Removed existing symlink '{}'".format(utility_path)
+        print("Removed existing symlink '{}'".format(utility_path))
 
     os.symlink(dotfile_path, utility_path)
-    print "Linked '{}' to '{}'\n".format(utility_path, dotfile_path)
+    print("Linked '{}' to '{}'\n".format(utility_path, dotfile_path))
 
 personal_sh = "{}/.personal.sh".format(HOME)
 if not os.path.exists(personal_sh):
