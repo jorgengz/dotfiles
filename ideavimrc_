@@ -6,11 +6,13 @@ set surround
 set NERDTree
 set vim-paragraph-motion
 set clipboard=unnamed
+set scrolloff=5
+set sidescrolloff=5
 
 let mapleader='ø'
 nmap <leader>h :noh<CR>
 imap <leader>h <Esc>:noh<CR>a
 
-imap jj <Esc>
+inoremap jj <Esc>
 
 nnoremap * *``
