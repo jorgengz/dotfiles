@@ -1,18 +1,16 @@
-set surround
-set commentary
-" set multicursor
-set ideajoin
-set ideamarks
-
 set incsearch
 set hlsearch
-set showmode
-set clipboard+=unnamed
 
-set scrolloff=5
-set sidescrolloff=5
+set easymotion
+set surround
+set NERDTree
+set vim-paragraph-motion
+set clipboard=unnamed
 
-inoremap jj <Esc>
+let mapleader='ø'
+nmap <leader>h :noh<CR>
+imap <leader>h <Esc>:noh<CR>a
+
+imap jj <Esc>
 
 nnoremap * *``
-nnoremap # #``

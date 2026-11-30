@@ -1,39 +1,23 @@
 [user]
-        name = Jørgen Granseth
-        email = jorgengranseth@gmail.com
-[merge]
-        tool = vimdiff
-[push]
-        default = current
-[credential]
-        helper = osxkeychain
-[core]
-        editor = vim
-[color]
-        ui = true
-        branch = true
-[color "branch"]
-        current = green
-        local = dim cyan
-        remote = dim red
-[color "decorate"]
-        branch = green
-        head = cyan
-        remote = dim red
-        tag = magenta
-[color "status"]
-        added = green
-        changed = red
-        untracked = dim cyan
-[alias]
-        lol = log --oneline --graph --decorate --format=format:'%C(yellow)%h:%C(reset)%C(auto)%d%C(reset) %C(white)%an: %s%C(reset)'
-        lolz = log --oneline --graph --decorate --format=format:'%C(yellow)%h: %C(reset)%C(green)(%ar)%C(reset)%C(dim cyan) -%C(reset)%C(auto)%d%C(reset) %C(white)%an: %C(reset)%C(white) %s%C(reset)%n''        %C(dim white)`->  %C(reset)%C(red)%ad%C(reset)' --date=rfc
-        rofl = log --oneline --graph --decorate --format=format:'%C(yellow)%h:%C(reset)%C(auto)%d%C(reset) %C(white)%an: %s%C(reset)' --all
-        roflcopter = log --oneline --graph --decorate --format=format:'%C(yellow)%h: %C(reset)%C(green)(%ar)%C(reset)%C(dim cyan) -%C(reset)%C(auto)%d%C(reset) %C(white)%an: %s%C(reset)%n''        %C(dim white)`->  %C(reset)%C(red)%ad%C(reset) ' --all --date=rfc
+    name = Jørgen Granseth
+    email = jorgengranseth@gmail.com
 
-[core]
-        excludesfile = ~/.global_gitignore
-[diff]
-        tool = vimdiff
-[url "ssh://git@heroku.com/"]
-        insteadOf = https://git.heroku.com/
+[credential]
+    helper = osxkeychain
+
+[push]
+    default = current
+
+[pull]
+    rebase = false
+    default = current
+
+[safe]
+    directory = /usr/local/Homebrew
+
+[alias]
+    lol = log --oneline --graph --decorate --format=format:'%C(yellow)%h:%C(reset)%C(auto)%d%C(reset) %C(white)%an: %s%C(reset)'
+    lolz = log --oneline --graph --decorate --format=format:'%C(yellow)%h: %C(reset)%C(green)(%ar)%C(reset)%C(dim cyan) -%C(reset)%C(auto)%d%C(reset) %C(white)%an: %C(reset)%C(white) %s%C(reset)%n''        %C(dim white)`->  %C(reset)%C(red)%ad%C(reset)' --date=rfc
+    rofl = log --oneline --graph --decorate --format=format:'%C(yellow)%h:%C(reset)%C(auto)%d%C(reset) %C(white)%an: %s%C(reset)' --all
+    roflcopter = log --oneline --graph --decorate --format=format:'%C(yellow)%h: %C(reset)%C(green)(%ar)%C(reset)%C(dim cyan) -%C(reset)%C(auto)%d%C(reset) %C(white)%an: %s%C(reset)%n''        %C(dim white)`->  %C(reset)%C(red)%ad%C(reset) ' --all --date=rfc
+

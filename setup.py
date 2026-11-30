@@ -64,16 +64,7 @@ for f in files:
     os.symlink(dotfile_path, utility_path)
     print "Linked '{}' to '{}'\n".format(utility_path, dotfile_path)
 
-# Symlink zsh theme:
-ZSH_THEME = "jorgen.zsh-theme"
-print "Symlinking {}".format(ZSH_THEME)
-os.symlink(
-    "{}/{}".format(DOTFILES, ZSH_THEME),
-    "{}/.oh-my-zsh/themes/{}".format(HOME, ZSH_THEME)
-)
-
 personal_sh = "{}/.personal.sh".format(HOME)
 if not os.path.exists(personal_sh):
     with open(personal_sh, "w") as p_sh:
-        p_sh.write("alias ds='cd {}'\n".format(DOTFILES))
         p_sh.write("alias dotfiles='cd {}'\n".format(DOTFILES))
