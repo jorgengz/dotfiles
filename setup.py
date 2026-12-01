@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 """
 Sets up normal dotfiles (i.e. on the form ~/.{name}) that are marked by an
 appended underscore.
