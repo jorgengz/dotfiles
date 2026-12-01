@@ -6,53 +6,37 @@ appended underscore.
 
 E.g. zshrc_ will be symlinked from ~/.zshrc
 """
-import os
-import sys
-import shutil
-import subprocess
-
 import datetime
+import shutil
+from pathlib import Path
 
-BACKUP = "backup"
-HOME = os.path.expanduser("~")
-DOTFILES = os.path.realpath(".")
+DOTFILES = Path(__file__).resolve().parent
+BACKUP = DOTFILES / "backup"
+HOME = Path.home()
 
-files = os.listdir(".")
 
-if not os.path.exists(BACKUP):
-    os.mkdir(BACKUP)
+def link(src: Path, dst: Path, timestamp: str) -> None:
+    if dst.is_symlink() and dst.resolve() == src:
+        print(f"Already linked '{dst}'")
+        return
 
-for f in files:
-    # Avoid .git, backup etc by marking files to setup with an appendix
-    if not f.endswith("_"):
-        continue
+    if dst.is_symlink() or dst.exists():
+        BACKUP.mkdir(exist_ok=True)
+        backup = BACKUP / f"old{dst.name}-{timestamp}"
+        shutil.move(str(dst), str(backup))
+        print(f"Moved existing '{dst}' to '{backup}'")
 
-    f = f[:-1]  # Remove appendix
+    dst.symlink_to(src)
+    print(f"Linked '{dst}' -> '{src}'")
 
-    dotfile_path = "{}/{}_".format(DOTFILES, f)
-    utility_path = "{}/.{}".format(HOME, f)
 
-    # Create backups if files already exist and symlink them from ~/.{name}
-    if os.path.exists(utility_path):
-        dt = datetime.datetime.now()
-        timestr = "{}-{}-{}-{}-{}-{}".format(dt.year, dt.month, dt.day,
-                                             dt.hour, dt.minute, dt.second)
-        backup_path = "{}/old-{}-{}".format(BACKUP, f, timestr)
+def main() -> None:
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d-%H-%M-%S")
+    for src in sorted(DOTFILES.iterdir()):
+        if src.is_file() and src.name.endswith("_"):
+            link(src, HOME / f".{src.name[:-1]}", timestamp)
 
-        shutil.copy(utility_path, backup_path)
-        print("Backed up '{}' to '{}'".format(utility_path, backup_path))
 
-        os.remove(utility_path)
-        print("Removed existing file '{}'".format(utility_path))
+if __name__ == "__main__":
+    main()
 
-    elif os.path.islink(utility_path):
-        os.remove(utility_path)
-        print("Removed existing symlink '{}'".format(utility_path))
-
-    os.symlink(dotfile_path, utility_path)
-    print("Linked '{}' to '{}'\n".format(utility_path, dotfile_path))
-
-personal_sh = "{}/.personal.sh".format(HOME)
-if not os.path.exists(personal_sh):
-    with open(personal_sh, "w") as p_sh:
-        p_sh.write("alias dotfiles='cd {}'\n".format(DOTFILES))
