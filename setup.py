@@ -6,9 +6,12 @@ appended underscore.
 
 E.g. zshrc_ will be symlinked from ~/.zshrc
 """
+import os
 import datetime
 import shutil
+
 from pathlib import Path
+
 
 DOTFILES = Path(__file__).resolve().parent
 BACKUP = DOTFILES / "backup"
@@ -35,6 +38,14 @@ def main() -> None:
     for src in sorted(DOTFILES.iterdir()):
         if src.is_file() and src.name.endswith("_"):
             link(src, HOME / f".{src.name[:-1]}", timestamp)
+
+    # Neovim reads its config from XDG_CONFIG_HOME if set
+    config_home = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
+    nvim_init = config_home / "nvim" / "init.vim"
+
+    if not nvim_init.exists():
+        nvim_init.parent.mkdir(parents=True, exist_ok=True)
+        nvim_init.write_text("source ~/.vimrc\n")
 
 
 if __name__ == "__main__":
