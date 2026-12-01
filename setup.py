@@ -50,11 +50,11 @@ def main() -> None:
         nvim_init.write_text("source ~/.vimrc\n")
 
     if sys.platform == "darwin":
-    subprocess.run(
-        ["git", "config", "--file", str(HOME / ".gitconfig.local"),
-         "credential.helper", "osxkeychain"],
-        check=True,
-    )
+        subprocess.run(
+            ["git", "config", "--file", str(HOME / ".gitconfig.local"),
+             "credential.helper", "osxkeychain"],
+            check=True,
+        )
 
 
 if __name__ == "__main__":
