@@ -1,16 +1,12 @@
 [user]
     name = Jørgen Granseth
-    email = jorgengranseth@gmail.com
-
-[credential]
-    helper = osxkeychain
 
 [push]
     default = current
+	autoSetupRemote = true
 
 [pull]
     rebase = false
-    default = current
 
 [safe]
     directory = /usr/local/Homebrew

@@ -9,6 +9,8 @@ E.g. zshrc_ will be symlinked from ~/.zshrc
 import os
 import datetime
 import shutil
+import sys
+import subprocess
 
 from pathlib import Path
 
@@ -46,6 +48,13 @@ def main() -> None:
     if not nvim_init.exists():
         nvim_init.parent.mkdir(parents=True, exist_ok=True)
         nvim_init.write_text("source ~/.vimrc\n")
+
+    if sys.platform == "darwin":
+    subprocess.run(
+        ["git", "config", "--file", str(HOME / ".gitconfig.local"),
+         "credential.helper", "osxkeychain"],
+        check=True,
+    )
 
 
 if __name__ == "__main__":
