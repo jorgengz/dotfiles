@@ -1,6 +1,9 @@
 [user]
     name = Jørgen Granseth
 
+[core]
+	editor = vim
+
 [push]
     default = current
 	autoSetupRemote = true
