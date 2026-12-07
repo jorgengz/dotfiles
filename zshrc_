@@ -39,7 +39,7 @@ else
   zstyle ':vcs_info:git:*' formats ' %F{blue}git:(%F{red}%b%F{blue})%u%f'
   precmd() { vcs_info }
   setopt prompt_subst
-  PROMPT='%(?:%F{green}➜:%F{red}➜) %F{cyan}%c%f${vcs_info_msg_0_} '
+  PROMPT='%(?:%F{green}➜:%F{red}➜) %F{87}%c%f${vcs_info_msg_0_} '
 
   alias ls='ls --color=auto'
   alias grep='grep --color=auto'
