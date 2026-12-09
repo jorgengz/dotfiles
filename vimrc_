@@ -7,7 +7,7 @@ silent! colorscheme gruvbox
 set number
 inoremap <silent> jj <Esc>
 
-set clipboard=unnamed
+set clipboard+=unnamed
 
 set tabstop=4
 

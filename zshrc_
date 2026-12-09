@@ -1,6 +1,11 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
+for f in ~/.bashrc.d/*(N); do
+  emulate sh -c "source '$f'"
+done
+typeset -U path   # fjern duplikater i PATH
+
 # Path to your oh-my-zsh installation.
 export ZSH=$HOME/.oh-my-zsh
 
@@ -78,3 +83,4 @@ function gcm() {
 }
 export SAM_CLI_TELEMETRY=0
 export HOMEBREW_NO_ANALYTICS=1
+

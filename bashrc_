@@ -1,3 +1,7 @@
+if [ -d "$HOME/.bashrc.d" ]; then
+  for f in "$HOME"/.bashrc.d/*; do [ -r "$f" ] && . "$f"; done
+fi
+
 PS1='\[\e[0;31m\]\d\[\e[m\] \[\e[0;33m\]\W \[\e[m\]\[\e[0;32m\]\A\[\e[m\]\[\e[0;31m\] \$\[\e[m\] '
 # dimefox style: PS1='\[\e[0;37m\]\u\[\e[0;31m\]@\[\e[0;37m\]\h\[\e[0;31m\]/\[\e[0;37m\]\W \[\e[0;31m\]\$ \[\e[m\]'
 
@@ -10,3 +14,4 @@ LS_COLOR=1
 if [[ $- == *i* && -z $BASH_EXECUTION_STRING && -z $ZSH_VERSION ]] && command -v zsh >/dev/null; then
   exec zsh
 fi
+
